@@ -1,0 +1,18 @@
+# Install PyTorch for your CUDA version first (https://pytorch.org). Tested with Python 3.12, torch 2.13 + CUDA 13.0.
+torch>=2.1
+torchvision
+numpy
+Pillow>=9.1
+transformers          # CLIP text encoder; tested with 5.15
+huggingface_hub>=0.34   # provides the `hf` command
+safetensors
+tqdm
+imageio
+imageio-ffmpeg        # writes the mp4 videos
+plyfile
+rembg                 # background removal for RGB inputs; tested with 2.0.69
+onnxruntime
+# Also needed, but specific to your CUDA version (see the README):
+#   spconv-cu1xx                      sparse convolutions, e.g. spconv-cu126 (tested: 2.3.8)
+#   flash-attn or xformers            attention (tested: xformers 0.0.35, CUDA 13.0 build from download.pytorch.org)
+#   submodules/diff-gaussian-rasterization-4d

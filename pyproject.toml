@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tesla-4d"
+version = "1.0.0"
+description = "TESLA inference: reference image + motion prompt -> native 4D Gaussian Splatting"
+readme = "README.md"
+license = "MIT AND LicenseRef-Gaussian-Splatting"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "submodules/diff-gaussian-rasterization-4d/LICENSE.md"]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "torchvision",
+    "numpy",
+    "Pillow>=9.1",
+    "transformers",
+    "huggingface_hub>=0.34",
+    "safetensors",
+    "tqdm",
+    "imageio",
+    "imageio-ffmpeg",
+    "plyfile",
+    "rembg",
+    "onnxruntime",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+tesla-generate = "tesla4d.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tesla4d*"]
